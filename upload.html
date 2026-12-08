@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gửi ghi âm lên Lark</title>
+<style>
+body{font-family:-apple-system,system-ui;max-width:520px;margin:0 auto;padding:18px;line-height:1.45}
+label{display:block;margin-top:14px;font-weight:600}
+input[type=text],input[type=password]{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+.btn{display:block;width:100%;background:#1a73e8;color:#fff;border:0;padding:16px;border-radius:12px;font-size:18px;margin-top:18px}
+.btn:disabled{opacity:.5}
+#list div{padding:10px;border-bottom:1px solid #eee;font-size:14px;word-break:break-all}
+.ok{color:#188038}.err{color:#d93025}.hint{color:#666;font-size:13px}
+</style></head><body>
+<h2>📞 Gửi ghi âm cuộc gọi lên Lark</h2>
+<p class="hint">Sau cuộc gọi: mở app <b>Ghi chú</b> → bản ghi cuộc gọi → <b>Chia sẻ → Lưu vào Tệp</b>. Rồi mở trang này, bấm chọn file.</p>
+
+<label>Tên nhân viên sale</label><input type="text" id="sale" placeholder="VD: Nguyen Van A">
+<label>Mã truy cập (quản lý cấp)</label><input type="password" id="code">
+<label>Chọn file ghi âm</label>
+<input type="file" id="files" accept="audio/*,.m4a,.mp3,.wav,.caf,.aac" multiple>
+<button class="btn" id="go">Gửi lên Lark</button>
+<div id="list"></div>
+
+<script>
+// Đổi địa chỉ này thành URL Cloudflare Worker sau khi triển khai
+var WORKER_URL = "https://callrec-upload.YOUR-SUBDOMAIN.workers.dev";
+
+var $ = function(i){return document.getElementById(i)};
+$("sale").value = localStorage.sale || ""; $("code").value = localStorage.code || "";
+
+$("go").onclick = async function(){
+  var sale = $("sale").value.trim(), code = $("code").value, files = $("files").files;
+  if(!sale || !code || !files.length){ alert("Nhập tên, mã truy cập và chọn file"); return; }
+  localStorage.sale = sale; localStorage.code = code;
+  $("go").disabled = true;
+  for (var i=0;i<files.length;i++){
+    var f = files[i], row = document.createElement("div");
+    row.textContent = "⏳ " + f.name; $("list").prepend(row);
+    try{
+      var fd = new FormData();
+      fd.append("sale", sale); fd.append("code", code);
+      fd.append("modified", f.lastModified); fd.append("file", f, f.name);
+      var r = await fetch(WORKER_URL, {method:"POST", body:fd});
+      var j = await r.json();
+      if(!j.ok) throw new Error(j.error);
+      row.className="ok"; row.textContent = "✔ Đã gửi: " + f.name;
+    }catch(e){ row.className="err"; row.textContent = "✘ " + f.name + " — " + e.message; }
+  }
+  $("go").disabled = false; $("files").value = "";
+};
+</script></body></html>

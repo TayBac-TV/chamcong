@@ -1,0 +1,8 @@
+name = "callrec-upload"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+LARK_DOMAIN = "https://open.larksuite.com"   # Feishu: https://open.feishu.cn
+ALLOWED_ORIGIN = "*"                          # nên đổi thành https://<tên>.github.io sau khi chạy ổn
+# Secrets (đặt bằng lệnh `wrangler secret put`): LARK_APP_ID, LARK_APP_SECRET, FOLDER_TOKEN, ACCESS_CODE
