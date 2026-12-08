@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài app Ghi âm cuộc gọi</title>
+<style>body{font-family:system-ui;max-width:520px;margin:0 auto;padding:20px;line-height:1.5}
+.btn{display:block;background:#1a73e8;color:#fff;text-align:center;padding:16px;border-radius:12px;font-size:18px;text-decoration:none;margin:16px 0}
+.box{background:#f3f4f6;border-radius:12px;padding:14px;margin:14px 0}.hide{display:none}</style></head><body>
+<h2>📞 Ghi âm cuộc gọi → Lark</h2>
+<div id="android" class="hide">
+ <a class="btn" href="https://github.com/taybac-tv/chamcong/releases/download/callrec-latest/GhiAmCuocGoi.apk">⬇ Tải app cho Android</a>
+ <div class="box"><b>Cài đặt:</b><br>1. Bấm tải, mở file vừa tải.<br>2. Nếu máy hỏi, bật "Cho phép cài từ nguồn này".<br>3. Mở app → nhập thông tin Lark → Cấp quyền → Lưu &amp; BẬT.</div>
+</div>
+<div id="ios" class="hide">
+ <div class="box"><b>iPhone:</b> Apple không cho phép app nào tự ghi âm cuộc gọi. Dùng ghi âm có sẵn của iOS 18.1+: mở cuộc gọi → bấm nút ghi âm góc trái màn hình (cả hai bên sẽ nghe thông báo). Bản ghi nằm trong app Ghi chú. Sau cuộc gọi chia sẻ (Share) lên Lark.</div>
+</div>
+<p><small>Android: <a href="https://github.com/taybac-tv/chamcong/releases/download/callrec-latest/GhiAmCuocGoi.apk">link tải trực tiếp</a></small></p>
+<script>var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);document.getElementById(ios?'ios':'android').classList.remove('hide');</script>
+</body></html>
